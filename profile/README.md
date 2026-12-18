@@ -52,17 +52,21 @@ Initialise only the three submodules the simulation needs:
 cd ~/colcon_workspaces/smarc_ws/src/smarc2 && git submodule update --init external_packages/ROS-TCP-Endpoint simulation/SMARCUnity simulation/SMARCAssets
 ```
 
-Move the two Unity submodules to newer commits. smarc2 pins older ones
+Move the two Unity submodules to the `ignaciotb` forks. smarc2 pins older commits
 (`SMARCUnity` `187e5f4`, `SMARCAssets` `7c516dd`), from before the BlueROV2 Heavy prefab
-got its corrected thruster configuration (SMARCAssets PR #246). `SMARCUnity` comes from
-the `ignaciotb` fork, whose `KTHTank` scene already contains the vehicle:
+got its corrected thruster configuration (SMARCAssets PR #246). The forks add:
+
+- `SMARCAssets`: BlueROV2 Heavy dynamics (thrust, inertia, centre of mass, buoyancy) fitted
+  to a pool recording of the real vehicle, a per-axis linear + quadratic `HydroDamping`
+  component, and the IMU at 50 Hz like the real vehicle.
+- `SMARCUnity`: the `KTHTank` scene with the vehicle, its thruster gains set to the fitted value.
 
 ```bash
-cd ~/colcon_workspaces/smarc_ws/src/smarc2/simulation/SMARCUnity && git remote add ignaciotb git@github.com:ignaciotb/SMARCUnity.git && git fetch ignaciotb && git checkout 0998ab2
+cd ~/colcon_workspaces/smarc_ws/src/smarc2/simulation/SMARCUnity && git remote add ignaciotb git@github.com:ignaciotb/SMARCUnity.git && git fetch ignaciotb && git checkout d052804
 ```
 
 ```bash
-cd ~/colcon_workspaces/smarc_ws/src/smarc2/simulation/SMARCAssets && git fetch origin && git checkout c498ccf
+cd ~/colcon_workspaces/smarc_ws/src/smarc2/simulation/SMARCAssets && git remote add ignaciotb git@github.com:ignaciotb/SMARCAssets.git && git fetch ignaciotb && git checkout fc60bc1
 ```
 
 ### 1.4 Build the ROS 2 packages
